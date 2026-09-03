@@ -3,45 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Athletic Performance Engine</title>
+<title>GOAT ROPE SPEED</title>
 <style>
 :root{
+  color-scheme: dark;
+  --surface:#0a0a0c; --card:#141418; --line:#23232a; --grid:#1b1b22;
+  --ink:#f4f4f6; --ink2:#a1a1aa; --ink3:#71717a;
+  --accent:#d4af37; /* Athletic Gold */
+  --accent-soft:rgba(212,175,55,.16);
+  --good:#22c55e; --bad:#ef4444;
+  --gold:#f5c518;
+  --gold-soft:rgba(245,197,24,.18);
+  --goldline:#d4af37;
+  --chipbg:#1f1f26;
+}
+:root[data-theme="light"]{
   color-scheme: light;
   --surface:#f8fafc; --card:#ffffff; --line:#e2e8f0; --grid:#edf2f7;
-  --ink:#0f172a; --ink2:#475569; --ink3:#94a3b8;
-  --accent:#2563eb;
-  --accent-soft:rgba(37,99,235,.10);
+  --ink:#09090b; --ink2:#475569; --ink3:#94a3b8;
+  --accent:#b45309;
+  --accent-soft:rgba(180,83,9,.10);
   --good:#16a34a; --bad:#dc2626;
   --gold:#d97706;
   --gold-soft:rgba(217,119,6,.14);
   --goldline:#b45309;
   --chipbg:#f1f5f9;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme: dark;
-    --surface:#0b0f19; --card:#131b2e; --line:#1e293b; --grid:#17253b;
-    --ink:#f8fafc; --ink2:#94a3b8; --ink3:#64748b;
-    --accent:#3b82f6;
-    --accent-soft:rgba(59,130,246,.18);
-    --good:#22c55e; --bad:#ef4444;
-    --gold:#f59e0b;
-    --gold-soft:rgba(245,158,11,.16);
-    --goldline:#fbbf24;
-    --chipbg:#1e293b;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme: dark;
-  --surface:#0b0f19; --card:#131b2e; --line:#1e293b; --grid:#17253b;
-  --ink:#f8fafc; --ink2:#94a3b8; --ink3:#64748b;
-  --accent:#3b82f6;
-  --accent-soft:rgba(59,130,246,.18);
-  --good:#22c55e; --bad:#ef4444;
-  --gold:#f59e0b;
-  --gold-soft:rgba(245,158,11,.16);
-  --goldline:#fbbf24;
-  --chipbg:#1e293b;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--surface);color:var(--ink);
@@ -51,14 +37,14 @@ body{margin:0;background:var(--surface);color:var(--ink);
 header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
   padding:14px 0;border-bottom:2px solid var(--accent)}
 .brand{display:flex;align-items:center;gap:12px}
-.brand-logo{width:40px;height:40px;flex-shrink:0}
-.brand h1{font-size:20px;margin:0;letter-spacing:.2px;font-weight:700}
+.brand-logo{width:42px;height:42px;flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.4))}
+.brand h1{font-size:21px;margin:0;letter-spacing:.4px;font-weight:800;text-transform:uppercase}
 .brand .sub{color:var(--gold);font-size:12px;margin-top:2px;font-weight:600}
 
 nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
 nav.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink2);
   padding:7px 14px;border-radius:18px;font:600 13px inherit;font-family:inherit;cursor:pointer;transition:all .15s ease}
-nav.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+nav.tabs button.on{background:var(--accent);border-color:var(--accent);color:#000;font-weight:700}
 nav.tabs button:hover:not(.on){background:var(--chipbg);border-color:var(--accent)}
 
 .view{display:none}.view.on{display:block}
@@ -66,7 +52,7 @@ nav.tabs button:hover:not(.on){background:var(--chipbg);border-color:var(--accen
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink2);padding:5px 12px;
   border-radius:15px;font:600 12px inherit;font-family:inherit;cursor:pointer;white-space:nowrap;transition:all .15s ease}
-.chip.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+.chip.on{background:var(--accent);color:#000;border-color:var(--accent);font-weight:700}
 .chip:hover:not(.on){background:var(--chipbg)}
 .search{flex:1;min-width:170px;max-width:290px;position:relative}
 .search input{width:100%;padding:7px 12px 7px 30px;border:1px solid var(--line);border-radius:16px;
@@ -78,7 +64,7 @@ nav.tabs button:hover:not(.on){background:var(--chipbg);border-color:var(--accen
 .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;border-left:4px solid var(--accent)}
 .tile .lb{font:600 10.5px inherit;font-family:inherit;letter-spacing:.6px;color:var(--ink3);text-transform:uppercase}
 .tile .v{font-size:22px;font-weight:650;margin-top:2px;color:var(--ink)}
-.tile .v.hero{font-size:30px;color:var(--accent)}
+.tile .v.hero{font-size:30px;color:var(--gold)}
 .tile .d{font-size:12px;color:var(--ink2);margin-top:1px}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
@@ -86,13 +72,13 @@ table.lb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 table.lb th{font:600 10.5px inherit;font-family:inherit;text-transform:uppercase;letter-spacing:.5px;
   color:var(--ink3);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:default}
 table.lb th.sortable{cursor:pointer;user-select:none}
-table.lb th.sortable:hover{color:var(--accent)}
+table.lb th.sortable:hover{color:var(--gold)}
 table.lb th.sorted{color:var(--accent)}
 table.lb td{padding:7px 8px;border-bottom:1px solid var(--grid);white-space:nowrap}
 table.lb tr.rowbtn{cursor:pointer}
 table.lb tr.rowbtn:hover td{background:var(--accent-soft)}
 table.lb tr.top3 td{background:var(--gold-soft)}
-table.lb tr.top3:hover td{background:var(--gold-soft);box-shadow:inset 0 0 0 99em rgba(37,99,235,.08)}
+table.lb tr.top3:hover td{background:var(--gold-soft);box-shadow:inset 0 0 0 99em rgba(212,175,55,.10)}
 .rank{font-weight:700}
 td.name{font-weight:600}
 .tag{display:inline-block;background:var(--chipbg);color:var(--ink2);font:600 11px inherit;font-family:inherit;
@@ -100,14 +86,14 @@ td.name{font-weight:600}
 .delta{font-weight:600}
 .delta.good{color:var(--good)}.delta.bad{color:var(--bad)}.delta.na{color:var(--ink3);font-weight:400}
 .muted{color:var(--ink2)}.small{font-size:12px}.tiny{font-size:11px;color:var(--ink3)}
-h2{font-size:16px;margin:18px 0 8px;color:var(--accent)}
+h2{font-size:16px;margin:18px 0 8px;color:var(--gold)}
 h3{font-size:14px;margin:0 0 6px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
 .mcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:3px solid var(--accent)}
 .mcard .mhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .mstats{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 4px}
 .mstats .ms .lb{font:600 10px inherit;font-family:inherit;letter-spacing:.5px;color:var(--ink3);text-transform:uppercase}
-.mstats .ms .v{font-size:19px;font-weight:650;color:var(--accent)}
+.mstats .ms .v{font-size:19px;font-weight:650;color:var(--gold)}
 .mstats .ms .v .u{font-size:12px;color:var(--ink2);font-weight:500}
 .ranksline{font-size:12px;color:var(--ink2);margin:2px 0 6px}
 .ranksline b{color:var(--accent)}
@@ -133,10 +119,10 @@ textarea.paste:focus{border-color:var(--accent);outline:none}
 .st{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
 .st .ok{color:var(--good);font-weight:700}
 .st .no{color:var(--ink3)}
-.btn{border:0;background:var(--accent);color:#fff;padding:8px 16px;border-radius:18px;
-  font:600 13px inherit;font-family:inherit;cursor:pointer;transition:background .15s ease}
-.btn.ghost{background:var(--card);color:var(--ink2);border:1px solid var(--line)}
-.btn:hover{filter:brightness(1.1)}
+.btn{border:0;background:var(--accent);color:#000;padding:8px 16px;border-radius:18px;
+  font:700 13px inherit;font-family:inherit;cursor:pointer;transition:all .15s ease}
+.btn.ghost{background:var(--card);color:var(--ink2);border:1px solid var(--line);font-weight:600}
+.btn:hover{filter:brightness(1.15)}
 .formrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .formrow label{font-size:13px;color:var(--ink2);min-width:170px}
 .formrow input[type=text],.formrow input[type=number],.formrow input[type=url]{
@@ -154,19 +140,21 @@ textarea.paste:focus{border-color:var(--accent);outline:none}
   <header class="top">
     <div class="brand">
       <svg class="brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="50" cy="54" r="34" stroke="var(--accent)" stroke-width="6" fill="none"/>
-        <rect x="46" y="10" width="8" height="10" rx="3" fill="var(--accent)"/>
-        <line x1="50" y1="54" x2="50" y2="30" stroke="var(--gold)" stroke-width="4" stroke-linecap="round"/>
-        <line x1="50" y1="54" x2="66" y2="60" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="50" cy="54" r="4" fill="var(--accent)"/>
+        <!-- Gold & Carbon Speed Stopwatch Icon -->
+        <circle cx="50" cy="54" r="34" stroke="#d4af37" stroke-width="5.5" fill="#141418"/>
+        <rect x="46" y="10" width="8" height="10" rx="3" fill="#f5c518"/>
+        <line x1="50" y1="54" x2="50" y2="30" stroke="#f5c518" stroke-width="4" stroke-linecap="round"/>
+        <line x1="50" y1="54" x2="66" y2="60" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="50" cy="54" r="4.5" fill="#d4af37"/>
+        <path d="M72 26L78 20" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/>
       </svg>
       <div>
-        <h1 id="progName">Athletic Performance Engine</h1>
-        <div class="sub" id="asOf">Loading data…</div>
+        <h1 id="progName">GOAT ROPE SPEED</h1>
+        <div class="sub" id="asOf">Loading Google Sheet data…</div>
       </div>
     </div>
     <nav class="tabs" id="tabs">
-      <button data-v="team" class="on">Team</button>
+      <button data-v="team" class="on">Leaderboard</button>
       <button data-v="athletes">Athletes</button>
       <button data-v="records">Records</button>
       <button data-v="data">Data &amp; Setup</button>
@@ -236,22 +224,22 @@ textarea.paste:focus{border-color:var(--accent);outline:none}
       <div class="st"><div class="lb tiny">METRICS (definitions)</div><div id="stMet" class="no">nothing yet</div></div>
     </div>
     <div class="formrow">
-      <button class="btn ghost" id="loadSample">Load Youth/Multi-Grade Sample Data</button>
+      <button class="btn ghost" id="loadSample">Load fallback sample</button>
       <button class="btn ghost" id="clearAll">Clear everything</button>
     </div>
 
     <h2>Settings</h2>
     <div class="card">
-      <div class="formrow"><label for="setProg">Program name</label><input type="text" id="setProg" placeholder="e.g. Velocity Syndicate Youth"></div>
+      <div class="formrow"><label for="setProg">Program name</label><input type="text" id="setProg" placeholder="e.g. GOAT ROPE SPEED"></div>
       <div class="formrow"><label for="setSenior">Current senior class year (HS)</label><input type="number" id="setSenior" min="2000" max="2100" style="min-width:110px">
-        <span class="tiny">2027 = the 2026–27 school year. Grade 1–12 and Youth labels anchor to this.</span></div>
+        <span class="tiny">2027 = the 2026–27 school year. All youth grades and alumni calculate from this anchor.</span></div>
       <div class="formrow"><label for="setShort">Shorten names (First L.)</label><input type="checkbox" id="setShort">
-        <span class="tiny">Use for public display boards.</span></div>
+        <span class="tiny">Use for public gym displays or social posts.</span></div>
     </div>
 
     <h2>Google Sheet Auto-Sync Links</h2>
     <div class="card">
-      <div class="tiny" style="margin-bottom:8px">Paste published .csv links below for automatic live syncing on refresh.</div>
+      <div class="tiny" style="margin-bottom:8px">These links pull directly from your published Google Sheet tabs. Updates made in Google Sheets reflect automatically when refreshed.</div>
       <div class="formrow"><label for="lnkData">Data tab CSV link</label><input type="url" id="lnkData"></div>
       <div class="formrow"><label for="lnkAth">Athletes tab CSV link</label><input type="url" id="lnkAth"></div>
       <div class="formrow"><label for="lnkMet">Metrics tab CSV link</label><input type="url" id="lnkMet"></div>
@@ -270,37 +258,39 @@ const SAMPLE = {
 2026-08-26\tcarter-brody\tFly 10\t1\t1.120\t
 2026-08-26\tjohnson-tyler\tFly 10\t1\t1.050\t
 2026-08-26\tmiller-chase\tFly 10\t1\t1.240\t
-2026-08-26\tsmith-jackson\tFly 10\t1\t1.350\t
-2026-08-26\tdavis-luke\tFly 10\t1\t1.420\t`,
+2026-08-26\tsmith-jackson\tFly 10\t1\t1.350\t`,
   athletes: `Athlete ID\tLast Name\tFirst Name\tGrad Year\tPosition\tNotes\tGender (Boys/Girls)\tSport
 peterson-eli\tPeterson\tEli\t2034\tMidfield\t5th Grader\tBoys\tLacrosse
 carter-brody\tCarter\tBrody\t2033\tGuard\t6th Grader\tBoys\tBasketball
 johnson-tyler\tJohnson\tTyler\t2031\tRB\t8th Grader\tBoys\tFootball
 miller-chase\tMiller\tChase\t2035\tForward\t4th Grader\tBoys\tSoccer
-smith-jackson\tSmith\tJackson\t2036\tShortstop\t3rd Grader\tBoys\tBaseball
-davis-luke\tDavis\tLuke\t2038\tCenter\t1st Grader\tBoys\tBasketball`,
+smith-jackson\tSmith\tJackson\t2036\tShortstop\t3rd Grader\tBoys\tBaseball`,
   metrics: `Metric\tUnit\tDirection (Lower/Higher is better)\tDistance (yards, sprints only)\tTypical Min\tTypical Max\tNotes
-Fly 10\tseconds\tLower\t10\t0.9\t2.0\tFlying 10-yard sprint
-Vertical Jump\tinches\tHigher\t\t10\t45\tCountermovement Jump`
+Fly 10\tseconds\tLower\t10\t0.9\t2.0\tFlying 10-yard sprint`
 };
 
-const DEFAULT_LINKS = ["", "", ""];
+const DEFAULT_LINKS = [
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF2JJWNVgTzapRK4Sbqv7n0BMNH2flaAoJU75ihRZqrp4lIivlF_GBfDS9UieNuqFKUQTug0iRLRMe/pub?gid=211445254&single=true&output=csv",
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF2JJWNVgTzapRK4Sbqv7n0BMNH2flaAoJU75ihRZqrp4lIivlF_GBfDS9UieNuqFKUQTug0iRLRMe/pub?gid=923401373&single=true&output=csv",
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF2JJWNVgTzapRK4Sbqv7n0BMNH2flaAoJU75ihRZqrp4lIivlF_GBfDS9UieNuqFKUQTug0iRLRMe/pub?gid=2101892713&single=true&output=csv"
+];
+
 const MPH_PER_YPS = 2.0454545454545454;
 
 let store = { 
   rows: [], 
   athletes: [], 
   metrics: [],
-  settings: { program: "Athletic Performance Engine", senior: 2027, short: false },
+  settings: { program: "GOAT ROPE SPEED", senior: 2027, short: false },
   links: { data: "", athletes: "", metrics: "" }
 };
 
 let mem = {};
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k]||null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } }
-function saveStore(){ lsSet("ape_store", JSON.stringify(store)); }
+function saveStore(){ lsSet("grs_store", JSON.stringify(store)); }
 function loadStore(){
-  const raw = lsGet("ape_store");
+  const raw = lsGet("grs_store");
   if(raw){ 
     try{ 
       const s = JSON.parse(raw); 
@@ -429,7 +419,7 @@ function seniorYear(){
   return d.getUTCFullYear() + (d.getUTCMonth() >= 6 ? 1 : 0);
 }
 
-// Multi-Grade & Youth calculation
+// Multi-Grade & Youth support
 function gradeOf(a){
   if(!a || !a.grad) return { label:"—", current:false, key:"?" };
   const sy = seniorYear();
@@ -642,7 +632,6 @@ function facetChips(node, field, allLabel, activeKey, onPick){
   return activeKey;
 }
 
-// Dynamically populate grade chips from whoever exists on the roster
 function gradeChipItems(){
   const present = new Set();
   store.athletes.forEach(a => present.add(gradeOf(a).key));
@@ -689,7 +678,7 @@ function renderTeam(){
   clear(tiles); clear(tbl);
   if(!store.rows.length || !ui.metric){
     empty.style.display = "block";
-    empty.textContent = "No data loaded yet — load sample data or connect a Google Sheet.";
+    empty.textContent = "Loading performance rows from Google Sheets…";
     return;
   }
   empty.style.display = "none";
@@ -1004,7 +993,7 @@ function renderRecords(){
   const grid = $("#recGrid"), empty = $("#recEmpty");
   clear(grid);
   const mets = metricsWithData();
-  if(!mets.length){ empty.style.display = "block"; empty.textContent = "No data loaded yet."; return; }
+  if(!mets.length){ empty.style.display = "block"; empty.textContent = "Loading records from Google Sheets…"; return; }
   empty.style.display = "none";
   mets.forEach(m => {
     const b = board(m, { sport:ui.recSport, gender:ui.recGender });
@@ -1049,11 +1038,11 @@ function renderData(){
 }
 
 function renderHeader(){
-  $("#progName").textContent = store.settings.program || "Athletic Performance Engine";
+  $("#progName").textContent = store.settings.program || "GOAT ROPE SPEED";
   let latest = 0; store.rows.forEach(r => { if(r.date > latest) latest = r.date; });
   $("#asOf").textContent = store.rows.length
     ? store.rows.length + " results · " + store.athletes.length + " athletes · data through " + fmtDateLong(latest)
-    : "Ready for data input";
+    : "Syncing Google Sheets…";
 }
 
 function render(){
@@ -1101,7 +1090,7 @@ $("#pasteBox").addEventListener("input", e => {
 });
 $("#loadSample").addEventListener("click", () => {
   ingest(SAMPLE.athletes); ingest(SAMPLE.metrics); ingest(SAMPLE.data);
-  if(!store.settings.program) store.settings.program = "Velocity Syndicate Youth";
+  if(!store.settings.program) store.settings.program = "GOAT ROPE SPEED";
   saveStore(); ui.metric = null; render();
 });
 $("#clearAll").addEventListener("click", () => {
@@ -1130,18 +1119,13 @@ async function fetchCsv(url, tag){
 
 async function refreshAllTabs(verbose){
   const s = $("#fetchStatus");
-  if(s) s.textContent = "Syncing…";
+  if(s) s.textContent = "Syncing Google Sheets…";
   
   const urls = [
     store.links.data || DEFAULT_LINKS[0],
     store.links.athletes || DEFAULT_LINKS[1],
     store.links.metrics || DEFAULT_LINKS[2]
   ].filter(Boolean);
-
-  if(!urls.length){
-    if(verbose && s) s.textContent = "No Google Sheet links saved.";
-    return;
-  }
 
   try {
     for(let i=0; i<urls.length; i++){
@@ -1154,7 +1138,7 @@ async function refreshAllTabs(verbose){
     if(s) s.textContent = "✓ Synced " + new Date().toLocaleTimeString();
     render();
   } catch(err) {
-    if(s) s.textContent = "⚠ " + err.message;
+    if(s) s.textContent = "⚠ " + err.message + " — using cached data.";
     render();
   }
 }
@@ -1173,4 +1157,4 @@ render();
 refreshAllTabs(false);
 </script>
 </body>
-</html>  
+</html>
